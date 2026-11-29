@@ -24,6 +24,15 @@ declare -a PATCHES_TO_APPLY
 declare -a COMMITS_TO_CHERRYPICK_AFTER_PATCHES
 
 case $VERSION in
+main-event-trunk)
+    BRANCH=the-main-event
+    URL=https://github.com/chardan/llvm-main-event.git
+    VERSION=main-event-trunk-$(date +%Y%m%d)
+    MAJOR=23
+    MINOR=1
+    LLVM_ENABLE_RUNTIMES+=";libunwind"
+    CMAKE_EXTRA_ARGS+=("-DLLVM_TARGETS_TO_BUILD=X86" "-DLLVM_PARALLEL_LINK_JOBS=1")
+    ;;
 ce-trunk)
     BRANCH=dbg-to-stdout
     URL=https://github.com/compiler-explorer/llvm-project.git
