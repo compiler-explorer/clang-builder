@@ -324,6 +324,12 @@ chrisbazley-trunk)
     VERSION=chrisbazley-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
+coroutine-context-trunk)
+    BRANCH=feature/coroutine-context
+    URL=https://github.com/mpusz/llvm-project.git
+    VERSION=coroutine-context-trunk-$(date +%Y%m%d)
+    LLVM_ENABLE_RUNTIMES+=";compiler-rt;libunwind"
+    ;;
 swiftlang-trunk)
     BRANCH=next
     URL=https://github.com/swiftlang/llvm-project
