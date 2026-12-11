@@ -190,6 +190,12 @@ p3068-trunk)
     VERSION=p3068-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
+p3679-trunk)
+    BRANCH=feature/sfinae-constexpr-exceptions
+    URL=https://github.com/mpusz/llvm-project.git
+    VERSION=p3679-trunk-$(date +%Y%m%d)
+    LLVM_ENABLE_RUNTIMES+=";libunwind"
+    ;;
 p3309-trunk)
     BRANCH=P3309-constexpr-atomic-and-atomic-ref
     URL=https://github.com/hanickadot/llvm-project
