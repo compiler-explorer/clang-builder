@@ -190,10 +190,10 @@ p3068-trunk)
     VERSION=p3068-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
-p3679-trunk)
-    BRANCH=feature/sfinae-constexpr-exceptions
+compile-time-diagnostics-trunk)
+    BRANCH=feature/compile-time-diagnostics
     URL=https://github.com/mpusz/llvm-project.git
-    VERSION=p3679-trunk-$(date +%Y%m%d)
+    VERSION=compile-time-diagnostics-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 p3309-trunk)
