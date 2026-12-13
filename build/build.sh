@@ -330,6 +330,12 @@ coroutine-context-trunk)
     VERSION=coroutine-context-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";compiler-rt;libunwind"
     ;;
+diagnostic-annotations-trunk)
+    BRANCH=feature/diagnostic-annotations
+    URL=https://github.com/mpusz/llvm-project.git
+    VERSION=diagnostic-annotations-trunk-$(date +%Y%m%d)
+    LLVM_ENABLE_RUNTIMES+=";libunwind"
+    ;;
 swiftlang-trunk)
     BRANCH=next
     URL=https://github.com/swiftlang/llvm-project
