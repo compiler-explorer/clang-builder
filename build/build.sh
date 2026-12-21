@@ -268,6 +268,12 @@ profiles-core-ub-trunk)
     VERSION=profiles-core-ub-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
+profiles-invalidate-trunk)
+    BRANCH=profiles-invalidate
+    URL=https://github.com/cppalliance/clang
+    VERSION=profiles-invalidate-trunk-$(date +%Y%m%d)
+    LLVM_ENABLE_RUNTIMES+=";libunwind"
+    ;;
 barry-clang-trunk)
     BRANCH=compiler-explorer/barry
     URL=https://github.com/brevzin/llvm-project
