@@ -634,6 +634,10 @@ fi
 # determine build revision
 LLVMORG_REVISION=$(git ls-remote "${URL}" "${REF}" | cut -f 1)
 REVISION="llvmorg-${LLVMORG_REVISION}-gcc-${GCC_VERSION}"
+if [[ -n "${SPIRV_LLVM_TRANSLATOR_URL}" ]]; then
+    SPIRV_LLVM_TRANSLATOR_REVISION=$(git ls-remote "${SPIRV_LLVM_TRANSLATOR_URL}" "refs/heads/${BRANCH}" | cut -f 1)
+    REVISION+="-spirv-llvm-translator-${SPIRV_LLVM_TRANSLATOR_REVISION}"
+fi
 LAST_REVISION="${3}"
 
 echo "ce-build-revision:${REVISION}"
