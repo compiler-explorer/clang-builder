@@ -563,23 +563,17 @@ mlir-*)
     ;;
 esac
 
-# Builds of a branch, rather than a tag, have the date in their name
-if [[ -z "${TAG}" ]]; then
+if [[ -n "${TAG}" ]]; then
+    BRANCH=${TAG}
+    REF=refs/tags/${TAG}
+else
+    # Builds of a branch have the date in their name
     VERSION+=-$(date +%Y%m%d)
+    REF=refs/heads/${BRANCH}
 fi
-
-# use tag name as branch if otherwise unspecified
-BRANCH=${BRANCH-$TAG}
 
 FULLNAME=${BASENAME}-${VERSION}
 OUTPUT=$2/${FULLNAME}.tar.xz
-
-# some builds checkout a tag instead of a branch
-# these builds have a different prefix for ls-remote
-REF=refs/heads/${BRANCH}
-if [[ -n "${TAG}" ]]; then
-    REF=refs/tags/${TAG}
-fi
 
 # determine build revision
 LLVMORG_REVISION=$(git ls-remote "${URL}" "${REF}" | cut -f 1)
