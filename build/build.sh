@@ -27,7 +27,6 @@ case $VERSION in
 main-event-trunk)
     BRANCH=the-main-event
     URL=https://github.com/chardan/llvm-main-event.git
-    VERSION=main-event-trunk-$(date +%Y%m%d)
     MAJOR=23
     MINOR=1
     LLVM_ENABLE_RUNTIMES+=";libunwind"
@@ -36,73 +35,61 @@ main-event-trunk)
 ce-trunk)
     BRANCH=dbg-to-stdout
     URL=https://github.com/compiler-explorer/llvm-project.git
-    VERSION=ce-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_PROJECTS+=";pstl"
     CMAKE_EXTRA_ARGS+=("-DLIBCXX_ENABLE_PARALLEL_ALGORITHMS=ON")
     ;;
 autonsdmi-trunk)
     BRANCH=experiments
     URL=https://github.com/cor3ntin/llvm-project.git
-    VERSION=autonsdmi-trunk-$(date +%Y%m%d)
     CMAKE_EXTRA_ARGS+=("-DLLVM_OPTIMIZED_TABLEGEN=ON")
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 cppx-trunk)
     BRANCH=compiler-explorer
     URL=https://github.com/lock3/meta.git
-    VERSION=cppx-trunk-$(date +%Y%m%d)
     ;;
 cppx-p2320-trunk)
     BRANCH=paper/p2320
     URL=https://github.com/lock3/meta.git
-    VERSION=cppx-p2320-trunk-$(date +%Y%m%d)
     ;;
 cppx-ext-trunk)
     BRANCH=cppx
     URL=https://github.com/lock3/cppx.git
-    VERSION=cppx-ext-trunk-$(date +%Y%m%d)
     ;;
 p1061-trunk)
     BRANCH=ricejasonf/p1061
     URL=https://github.com/ricejasonf/llvm-project.git
-    VERSION=p1061-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 embed-trunk)
     BRANCH=feature/embed
     URL=https://github.com/ThePhD/llvm-project.git
-    VERSION=embed-trunk-$(date +%Y%m%d)
     ;;
 dang-main)
     BRANCH=dang
     URL=https://github.com/ThePhD/llvm-project.git
-    VERSION=dang-main-$(date +%Y%m%d)
     ;;
 thephd.dev)
     BRANCH=thephd.dev
     URL=https://github.com/ThePhD/llvm-project.git
-    VERSION=thephd.dev-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";compiler-rt;libunwind"
     CMAKE_EXTRA_ARGS+=( "-DCLANG_DEFAULT_CXX_STDLIB=libc++" "-DLLVM_ENABLE_ASSERTIONS=ON" )
     ;;
 widberg-main)
     BRANCH=main
     URL=https://github.com/widberg/llvm-project-widberg-extensions.git
-    VERSION=widberg-main-$(date +%Y%m%d)
     CMAKE_EXTRA_ARGS+=("-DLLVM_ENABLE_ASSERTIONS=ON" "-DLLVM_TARGETS_TO_BUILD=X86")
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 mizvekov-resugar)
     BRANCH=resugar
     URL=https://github.com/mizvekov/llvm-project.git
-    VERSION=mizvekov-resugar-$(date +%Y%m%d)
     CMAKE_EXTRA_ARGS+=("-DLLVM_ENABLE_ASSERTIONS=ON" "-DLLVM_OPTIMIZED_TABLEGEN=ON")
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 lifetime-trunk)
     BRANCH=lifetime
     URL=https://github.com/mgehre/llvm-project.git
-    VERSION=lifetime-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES=""
     ;;
 llvmflang-trunk)
@@ -110,7 +97,6 @@ llvmflang-trunk)
     GCC_VERSION=9.4.0
     BRANCH=main
     URL=https://github.com/llvm/llvm-project.git
-    VERSION=llvmflang-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_PROJECTS="mlir;flang;clang"
     LLVM_ENABLE_RUNTIMES=""
     NINJA_TARGET_RUNTIMES=
@@ -133,7 +119,6 @@ llvmflang-*)
 relocatable-trunk)
     BRANCH=trivially-relocatable
     URL=https://github.com/Quuxplusone/llvm-project.git
-    VERSION=relocatable-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_PROJECTS="clang"
     LLVM_ENABLE_RUNTIMES="compiler-rt;libcxx;libcxxabi;libunwind"
     CMAKE_EXTRA_ARGS+=("-DLLVM_ENABLE_ASSERTIONS=ON" "-DLLVM_TARGETS_TO_BUILD=AArch64;ARM;X86")
@@ -141,217 +126,181 @@ relocatable-trunk)
 patmat-trunk)
     BRANCH=p2688-pattern-matching
     URL=https://github.com/mpark/llvm-project
-    VERSION=patmat-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 reflection-trunk)
     BRANCH=reflection
     URL=https://github.com/matus-chochlik/llvm-project.git
-    VERSION=reflection-trunk-$(date +%Y%m%d)
     ;;
 variadic-friends-trunk)
     BRANCH=cxx-variadic-friends
     URL=https://github.com/dancrn/llvm-project.git
-    VERSION=variadic-friends-trunk-$(date +%Y%m%d)
     ;;
 p2561-trunk)
     BRANCH=P2561
     URL=https://github.com/vasama/llvm
-    VERSION=p2561-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 bb-p2996-trunk)
     BRANCH=p2996
     URL=https://github.com/Bloomberg/clang-p2996
-    VERSION=bb-p2996-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 expr-reflect-trunk)
     BRANCH=p4395
     URL=https://github.com/CppReflectionAD/clang-p4395
-    VERSION=expr-reflect-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 p2998-trunk)
     BRANCH=p2998
     URL=https://github.com/Bekenn/llvm-project
-    VERSION=p2998-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 p3039-trunk)
     BRANCH=p3039experimental
     URL=https://github.com/Imagix/llvm-project-p3039
-    VERSION=p3039-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 p3068-trunk)
     BRANCH=P3068-constexpr-exceptions
     URL=https://github.com/hanickadot/llvm-project
-    VERSION=p3068-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 p3309-trunk)
     BRANCH=P3309-constexpr-atomic-and-atomic-ref
     URL=https://github.com/hanickadot/llvm-project
-    VERSION=p3309-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 p3334-trunk)
     BRANCH=p3334-cross-static
     URL=https://github.com/tal-yac/llvm-project
-    VERSION=p3334-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 p3367-trunk)
     BRANCH=P3367-constexpr-coroutines
     URL=https://github.com/hanickadot/llvm-project
-    VERSION=p3367-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 p3372-trunk)
     BRANCH=P3372-constexpr-containers-and-adaptors
     URL=https://github.com/hanickadot/llvm-project
-    VERSION=p3372-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 p3385-trunk)
     BRANCH=3385R5
     URL=https://github.com/zebullax/clang-p2996/
-    VERSION=p3385-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 p3412-trunk)
     BRANCH=f-literals
     URL=https://github.com/BengtGustafsson/llvm-project-UTP.git
-    VERSION=p3412-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 p3776-trunk)
     BRANCH=P3776-More-Trailing-Commas
     URL=https://github.com/term-est/llvm-project
-    VERSION=p3776-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 p3817-trunk)
     BRANCH=p3817
     URL=https://github.com/regevran/llvm-project-fork
-    VERSION=p3817-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 p3822-trunk)
     BRANCH=users/yuxuanchen1997/p3822r0-requirements-noexcept
     URL=https://github.com/yuxuanchen1997/llvm-project
-    VERSION=p3822-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 p3951-trunk)
     BRANCH=template-strings
     URL=https://github.com/brevzin/llvm-project
-    VERSION=p3951-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 p4307-p4345-trunk)
     BRANCH=backticks-and-uniops
     URL=https://github.com/steve-downey/llvm-project
-    VERSION=p4307-p4345-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 profiles-init-trunk)
     BRANCH=profiles-init
     URL=https://github.com/cppalliance/clang
-    VERSION=profiles-init-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 profiles-core-ub-trunk)
     BRANCH=profiles-core-ub
     URL=https://github.com/cppalliance/clang
-    VERSION=profiles-core-ub-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 profiles-invalidate-trunk)
     BRANCH=profiles-invalidate
     URL=https://github.com/cppalliance/clang
-    VERSION=profiles-invalidate-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 barry-clang-trunk)
     BRANCH=compiler-explorer/barry
     URL=https://github.com/brevzin/llvm-project
-    VERSION=barry-clang-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";compiler-rt;libunwind"
     CMAKE_EXTRA_ARGS+=( "-DCLANG_DEFAULT_CXX_STDLIB=libc++" "-DLLVM_ENABLE_ASSERTIONS=ON" )
     ;;
 hana-clang-trunk)
     BRANCH=compiler-explorer/hana-clang
     URL=https://github.com/hanickadot/llvm-project
-    VERSION=hana-clang-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";compiler-rt;libunwind"
     CMAKE_EXTRA_ARGS+=( "-DCLANG_DEFAULT_CXX_STDLIB=libc++" "-DLLVM_ENABLE_ASSERTIONS=ON" )
     ;;
 implicit-constexpr-trunk)
     BRANCH=feature/implicit-constexpr-flag
     URL=https://github.com/hanickadot/llvm-project.git
-    VERSION=implicit-constexpr-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 dascandy-contracts-trunk)
     BRANCH=add-contracts
     URL=https://github.com/dascandy/llvm-project
-    VERSION=dascandy-contracts-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 ericwf-contracts-trunk)
     BRANCH=contracts-nightly
     URL=https://github.com/efcs/llvm-project
-    VERSION=ericwf-contracts-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 cppa-contracts-p4324)
     BRANCH=p4324
     URL=https://github.com/cppalliance/clang
-    VERSION=cppa-contracts-p4324-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 notadragon-contracts-p3850)
     BRANCH=contracts-p3850
     URL=https://github.com/notadragon/llvm-project
-    VERSION=notadragon-contracts-p3850-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";compiler-rt;libunwind"
     ;;
 p1974-trunk)
     BRANCH=godbolt/propconst
     URL=https://github.com/je4d/llvm-project
-    VERSION=p1974-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 chrisbazley-trunk)
     BRANCH=main
     URL=https://github.com/chrisbazley/llvm-project.git
-    VERSION=chrisbazley-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 coroutine-context-trunk)
     BRANCH=feature/coroutine-context
     URL=https://github.com/mpusz/llvm-project.git
-    VERSION=coroutine-context-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";compiler-rt;libunwind"
     ;;
 diagnostic-annotations-trunk)
     BRANCH=feature/diagnostic-annotations
     URL=https://github.com/mpusz/llvm-project.git
-    VERSION=diagnostic-annotations-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 swiftlang-trunk)
     BRANCH=next
     URL=https://github.com/swiftlang/llvm-project
-    VERSION=swiftlang-trunk-$(date +%Y%m%d)
     LLVM_ENABLE_RUNTIMES+=";libunwind"
     ;;
 rocm-*)
     if [[ "${VERSION#rocm-}" == "trunk" ]]; then
         BRANCH=amd-staging
-        VERSION=rocm-trunk-$(date +%Y%m%d)
         ROCM_VERSION=999999 # trunk builds are "infinitely" far into the future
     else
         TAG=${VERSION}
@@ -390,7 +339,7 @@ rocm-*)
 llvm-spirv)
     BASENAME=llvm-spirv
     BRANCH=main
-    VERSION=trunk-$(date +%Y%m%d)
+    VERSION=trunk
     URL=https://github.com/llvm/llvm-project.git
 
     SPIRV_LLVM_TRANSLATOR_URL=https://github.com/KhronosGroup/SPIRV-LLVM-Translator.git
@@ -408,7 +357,6 @@ llvm-*)
     VERSION=${VERSION#llvm-}
     if [[ "${VERSION}" == "trunk" ]]; then
         BRANCH=main
-        VERSION=trunk-$(date +%Y%m%d)
     else
         TAG=llvmorg-${VERSION}
     fi
@@ -423,7 +371,6 @@ mlir-*)
     VERSION=${VERSION#mlir-}
     if [[ "${VERSION}" == "trunk" ]]; then
         BRANCH=main
-        VERSION=trunk-$(date +%Y%m%d)
     else
         TAG=llvmorg-${VERSION}
     fi
@@ -437,7 +384,6 @@ mlir-*)
     case $VERSION in
     trunk)
         BRANCH=main
-        VERSION=trunk-$(date +%Y%m%d)
         PATCHES_TO_APPLY+=("${ROOT}/patches/ce-debug-clang-trunk.patch")
         LLVM_EXPERIMENTAL_TARGETS_TO_BUILD="DirectX;M68k"
         CMAKE_EXTRA_ARGS+=("-DCLANG_ENABLE_HLSL=On" "-DLIBCXX_INSTALL_MODULES=ON")
@@ -445,7 +391,7 @@ mlir-*)
         ;;
     trunkaarch64)
         BRANCH=main
-        VERSION=trunk-aarch64-$(date +%Y%m%d)
+        VERSION=trunk-aarch64
         PATCHES_TO_APPLY+=("${ROOT}/patches/ce-debug-clang-trunk.patch")
         LLVM_EXPERIMENTAL_TARGETS_TO_BUILD=""
         CMAKE_EXTRA_ARGS+=("-DLIBCXX_INSTALL_MODULES=ON -DLLVM_TARGETS_TO_BUILD=AArch64")
@@ -453,7 +399,6 @@ mlir-*)
         ;;
     assertions-trunk)
         BRANCH=main
-        VERSION=assertions-trunk-$(date +%Y%m%d)
         LLVM_EXPERIMENTAL_TARGETS_TO_BUILD="DirectX;M68k"
         CMAKE_EXTRA_ARGS+=("-DLLVM_ENABLE_ASSERTIONS=ON" "-DCLANG_ENABLE_HLSL=On" "-DLIBCXX_INSTALL_MODULES=ON")
         LLVM_ENABLE_RUNTIMES+=";libunwind;offload;libsycl"
@@ -617,6 +562,11 @@ mlir-*)
     esac
     ;;
 esac
+
+# Builds of a branch, rather than a tag, have the date in their name
+if [[ -z "${TAG}" ]]; then
+    VERSION+=-$(date +%Y%m%d)
+fi
 
 # use tag name as branch if otherwise unspecified
 BRANCH=${BRANCH-$TAG}
